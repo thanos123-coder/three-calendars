@@ -1,0 +1,33 @@
+{
+  "name": "Three Calendars",
+  "slug": "three-calendars",
+  "job": "Arrange parent conferences around families, teachers and a shared pool of interpreters while limiting gaps between siblings’ meetings.",
+  "category": "Community operations",
+  "color": "#275898",
+  "tint": "#e4effe",
+  "story": "As a school family liaison, use teacher schedules, family replies and interpreter availability to arrange one conference evening. Two siblings meeting different teachers can share one interpreter in consecutive slots, but cannot take the same slot.",
+  "tables": {
+    "requests": "Each request code identifies one meeting. Provide family and teacher aliases plus language, using a blank when no interpreter is needed.",
+    "calendars": "Use one row per unique person alias with role equal to family, teacher or interpreter. Set slots to available positive slot numbers separated by |. Set languages to a | list for interpreters and leave blank otherwise. Slots are equal consecutive periods."
+  },
+  "method": "List compatible family, teacher, slot and interpreter combinations. Take the request with the fewest remaining combinations, breaking ties in row order. Choose the combination adding the fewest idle slots to that family’s span, then the earliest slot and first interpreter listed. Reserve every participant together. Record calendar exclusions for failures. Limit plans to 100 meetings and 50 slots.",
+  "handoff": "Use appointments to check who meets when, familyGaps to spot long waits and conflicts to request extra openings. Try adding a single interpreter slot before sending invitations.",
+  "limits": "This greedy placement may miss a complete arrangement. Reserve movement time in the slot length. Confirm language and interpretation needs privately.",
+  "checks": "Two meetings sharing one interpreter cannot both occupy slot 1. Adding slot 2 to every needed calendar schedules both with no family gap.",
+  "pilot": "Compare a past evening’s manual plan with the proposed plan using unplaced meetings and total family idle slots.",
+  "review": {
+    "change": "Added coordination warnings for follow-ups needing the same family, teacher or interpreter in one slot.",
+    "guide": "Read followUpConflicts before offering dates. A named person can attend only one request in the group. A language pool row counts simultaneous requests for extra interpreters.",
+    "test": "Two families with separate teachers both need Ivy at slots 1 and 2. Each slot shows a conflict pairing R1 with R3.",
+    "limit": "Only the named free interpreter is checked for clashes. Another qualified interpreter may allow simultaneous appointments."
+  },
+  "upgrade": {
+    "table": "followUps",
+    "title": "Find a workable calendar change",
+    "guide": "Use requestFrom and slot to ask for a single extra opening. A free interpreter is named only if already available, and idleChange shows the effect on the family’s waiting time.",
+    "example": "With Ivy already booked, Pine and Mar can meet at slot 1 if another Greek interpreter is available. Offering Ivy slot 3 and rerunning the evening clears the gap.",
+    "change": "Added independent follow-up requests that preserve every booked appointment.",
+    "limit": "Only slots already offered somewhere in the evening are examined. Confirm one option and rerun before relying on another."
+  },
+  "tip": "Conflict rows show free slots after all bookings. An interpreted meeting still needs a matching interpreter in a slot shared by the family and teacher."
+}

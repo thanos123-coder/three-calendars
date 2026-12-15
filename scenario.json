@@ -1,0 +1,105 @@
+{
+  "title": "Ivy offers one more slot",
+  "note": "Give Ivy a third available slot. All four meetings fit, with the three interpreted appointments occupying slots 1, 2 and 3.",
+  "input": {
+    "requests": [
+      {
+        "request": "R1",
+        "family": "Oak",
+        "teacher": "Tess",
+        "language": "Greek"
+      },
+      {
+        "request": "R2",
+        "family": "Oak",
+        "teacher": "Mar",
+        "language": "Greek"
+      },
+      {
+        "request": "R3",
+        "family": "Pine",
+        "teacher": "Mar",
+        "language": "Greek"
+      },
+      {
+        "request": "R4",
+        "family": "Bay",
+        "teacher": "Tess",
+        "language": ""
+      }
+    ],
+    "calendars": [
+      {
+        "person": "Oak",
+        "role": "family",
+        "slots": "1|2|3",
+        "languages": ""
+      },
+      {
+        "person": "Pine",
+        "role": "family",
+        "slots": "1|2",
+        "languages": ""
+      },
+      {
+        "person": "Bay",
+        "role": "family",
+        "slots": "2|3",
+        "languages": ""
+      },
+      {
+        "person": "Tess",
+        "role": "teacher",
+        "slots": "1|2|3",
+        "languages": ""
+      },
+      {
+        "person": "Mar",
+        "role": "teacher",
+        "slots": "1|2|3",
+        "languages": ""
+      },
+      {
+        "person": "Ivy",
+        "role": "interpreter",
+        "slots": "1|2|3",
+        "languages": "Greek"
+      }
+    ]
+  },
+  "table": "appointments",
+  "expected": [
+    {
+      "request": "R3",
+      "family": "Pine",
+      "teacher": "Mar",
+      "language": "Greek",
+      "slot": 1,
+      "interpreter": "Ivy"
+    },
+    {
+      "request": "R1",
+      "family": "Oak",
+      "teacher": "Tess",
+      "language": "Greek",
+      "slot": 2,
+      "interpreter": "Ivy"
+    },
+    {
+      "request": "R2",
+      "family": "Oak",
+      "teacher": "Mar",
+      "language": "Greek",
+      "slot": 3,
+      "interpreter": "Ivy"
+    },
+    {
+      "request": "R4",
+      "family": "Bay",
+      "teacher": "Tess",
+      "language": "",
+      "slot": 3,
+      "interpreter": ""
+    }
+  ]
+}
